@@ -17,6 +17,31 @@ The notebook saves:
 
 Libraries: pandas, NumPy, scikit-learn, XGBoost, SHAP, matplotlib (all preinstalled in Colab).
 
+## Dashboard
+
+`dashboard.py` is a Streamlit dashboard with six tabs:
+
+| Tab | What it shows |
+|---|---|
+| Overview | Number of stays and patients, the readmission rate, test ROC-AUC, and readmission rate by prior visits, discharge destination and age |
+| Cohort explorer | Filter stays (age, discharge, admission type, prior visits, diagnosis, insulin, gender, race) and see that group's readmission rate, broken down by a chosen feature |
+| Model results | Baseline vs decision tree vs XGBoost on the test set, ROC curves, and a threshold slider that shows caught readmissions, false alarms and the confusion matrix live |
+| What drives risk | Grouped SHAP importance (one bar per original feature) |
+| Fairness | Recall, precision and ROC-AUC by race and gender |
+| Risk check | Enter one stay and get the predicted risk, how it compares with other stays, and whether it would be flagged |
+
+It needs `preprocessor.pkl`, `xgboost_model.pkl` and `threshold.pkl` (saved by the notebook, section 7) in the
+same folder, plus `diabetic_data.csv` (downloaded with kagglehub if missing). It repeats the notebook's cleaning
+and patient split, so its numbers are on the same test set as the report.
+
+```bash
+pip install -r requirements.txt
+streamlit run dashboard.py
+```
+
+It is a separate file from Ayesha's `app.py` and does not replace it. To use it in her repo, copy `dashboard.py`
+next to her `app.py` and run `streamlit run dashboard.py`; it uses her model files and CSV.
+
 ## Sections
 
 | # | Section |
