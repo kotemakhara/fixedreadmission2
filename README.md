@@ -53,7 +53,7 @@ next to her `app.py` and run `streamlit run dashboard.py`; it uses her model fil
 | 5 | Encoding, scaling and saving the prepared data |
 | 6 | Baseline: majority class classifier |
 | 7 | XGBoost (threshold, test results, overfitting check, recall threshold, saved model files) |
-| 8 | SHAP explanations (summary, grouped importance, dependence and waterfall plots) |
+| 8 | SHAP explanations (summary plots and grouped importance) |
 | 9 | Decision tree (depth, threshold, test results, overfitting check) |
 | 10 | Model comparison (table, confusion matrices, ROC curves) |
 | 11 | Fairness check (race and gender) |
@@ -82,7 +82,7 @@ is not included, so the results match Ayesha's notebooks and the report.
 ## Added (from `corrections.py` and Ayesha's repo)
 
 Overfitting checks for both models, a recall-focused threshold,
-SHAP dependence and waterfall plots, grouped SHAP importance, model comparison, fairness check,
+grouped SHAP importance, model comparison, fairness check,
 baseline PR-AUC, the readmission-rate-by-feature chart, and saving the model files for the app.
 
 ## Results (test set, 20,075 stays)
