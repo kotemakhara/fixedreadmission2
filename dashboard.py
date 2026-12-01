@@ -253,6 +253,47 @@ def rate_chart(table, col, label, overall, sort=None, horizontal=False, height=2
 
 st.set_page_config(page_title="Readmission dashboard", layout="wide")
 
+# Tab styling: pill-shaped tabs, the selected one filled blue. Uses semi-transparent colours so it
+# works on both the light and dark Streamlit themes.
+st.markdown("""
+<style>
+/* Tab bar: works with both older (baseweb) and newer (role-based) Streamlit tab markup */
+.stTabs [role="tablist"] {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding: 0.25rem 0 0.75rem 0;
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+.stTabs [role="tablist"]::before, .stTabs [role="tablist"]::after,
+.stTabs [role="tab"]::before, .stTabs [role="tab"]::after,
+div[data-baseweb="tab-highlight"], div[data-baseweb="tab-border"],
+.stTabs .react-aria-SelectionIndicator { display: none !important; }
+.stTabs [role="tab"] {
+    height: auto;
+    padding: 0.55rem 1.1rem !important;
+    margin: 0 !important;
+    border-radius: 999px;
+    border: 1px solid rgba(37, 125, 224, 0.35) !important;
+    background: rgba(37, 125, 224, 0.06);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+.stTabs [role="tab"] p { font-size: 1rem; font-weight: 600; margin: 0; }
+.stTabs [role="tab"]:hover {
+    background: rgba(37, 125, 224, 0.14);
+    border-color: #257de0 !important;
+}
+.stTabs [role="tab"][aria-selected="true"] {
+    background: #257de0;
+    border-color: #257de0 !important;
+}
+.stTabs [role="tab"][aria-selected="true"] p,
+.stTabs [role="tab"][aria-selected="true"] span { color: #ffffff !important; }
+.stTabs [role="tab"]:focus-visible { outline: 2px solid #257de0; outline-offset: 2px; }
+</style>
+""", unsafe_allow_html=True)
+
 df, X, y, train_rows, val_rows, test_rows = prepare_data()
 preprocessor, model, threshold = load_artifacts()
 results = evaluate()
@@ -263,7 +304,8 @@ st.caption("Diabetes 130-US Hospitals dataset (1999–2008). Course project for 
            "Not a clinical tool: results show associations, not causes, and must not be used to guide patient care.")
 
 tab_overview, tab_cohort, tab_models, tab_drivers, tab_fair, tab_risk = st.tabs(
-    ["Overview", "Cohort explorer", "Model results", "What drives risk", "Fairness", "Risk check"])
+    [":material/dashboard: Overview", ":material/filter_alt: Cohort explorer", ":material/leaderboard: Model results",
+     ":material/insights: What drives risk", ":material/balance: Fairness", ":material/person_search: Risk check"])
 
 # ---- Overview
 with tab_overview:
