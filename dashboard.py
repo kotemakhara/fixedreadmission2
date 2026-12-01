@@ -190,8 +190,8 @@ def evaluate():
     scores["Decision tree"] = dt_final.predict_proba(X_test)[:, 1]
     thresholds["Decision tree"] = best_threshold_dt
 
-    # SHAP values for the first 2000 test stays, computed by XGBoost itself (pred_contribs = TreeSHAP)
-    contribs = model.get_booster().predict(xgb.DMatrix(X_test[:2000]), pred_contribs=True)[:, :-1]
+    # SHAP values for the first 1000 test stays, computed by XGBoost itself (pred_contribs = TreeSHAP)
+    contribs = model.get_booster().predict(xgb.DMatrix(X_test[:1000]), pred_contribs=True)[:, :-1]
     numerical = list(preprocessor.transformers_[0][2])
     categorical = list(preprocessor.transformers_[1][2])
     mapping = list(numerical)
@@ -463,7 +463,7 @@ with tab_models:
 # ---- What drives risk
 with tab_drivers:
     st.markdown("Which features push XGBoost's predictions up or down the most, measured with **SHAP values** on "
-                "2,000 test stays. Each original feature's one-hot columns are added together, so each bar is one "
+                "1,000 test stays. Each original feature's one-hot columns are added together, so each bar is one "
                 "feature. A longer bar means the feature changes the predicted risk more.")
     imp = results["importance"].head(15).rename("importance").reset_index()
     imp.columns = ["feature", "importance"]
